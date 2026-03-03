@@ -1,7 +1,9 @@
 package tn.esprit.foyer.services;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import tn.esprit.foyer.entities.Etudiant;
 import tn.esprit.foyer.repositories.EtudiantRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -10,17 +12,35 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-public class EtudiantServiceImpl implements EtudiantService {
+@AllArgsConstructor
+public class EtudiantServiceImpl implements IEtudiantService {
 
-    private final EtudiantRepository etudiantRepository;
+    @Autowired
+    EtudiantRepository etudiantRepository;
 
-    public EtudiantServiceImpl(EtudiantRepository etudiantRepository) {
-        this.etudiantRepository = etudiantRepository;
+    @Override
+    public List<Etudiant> retrieveAllEtudiants() {
+        return etudiantRepository.findAll();
     }
 
     @Override
-    public List<Etudiant> getAllEtudiants() {
-        return etudiantRepository.findAll();
+    public Etudiant retrieveEtudiant(Long etudiantId) {
+        return etudiantRepository.findById(etudiantId).get();
+    }
+
+    @Override
+    public Etudiant addEtudiant(Etudiant e) {
+        return etudiantRepository.save(e);
+    }
+
+    @Override
+    public void removeEtudiant(Long etudiantId) {
+        etudiantRepository.deleteById(etudiantId);
+    }
+
+    @Override
+    public Etudiant modifyEtudiant(Etudiant etudiant) {
+        return etudiantRepository.save(etudiant);
     }
 
     @Override

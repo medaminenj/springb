@@ -1,8 +1,10 @@
 package tn.esprit.foyer.services;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import tn.esprit.foyer.entities.Chambre;
 import tn.esprit.foyer.entities.TypeChambre;
 import tn.esprit.foyer.repositories.ChambreRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -11,32 +13,35 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-public class ChambreServiceImpl implements ChambreService {
+@AllArgsConstructor
+public class ChambreServiceImpl implements IChambreService {
 
-    private final ChambreRepository chambreRepository;
-
-    public ChambreServiceImpl(ChambreRepository chambreRepository) {
-        this.chambreRepository = chambreRepository;
-    }
+    @Autowired
+    ChambreRepository chambreRepository;
 
     @Override
-    public Chambre saveChambre(Chambre chambre) {
-        return chambreRepository.save(chambre);
-    }
-
-    @Override
-    public void deleteChambre(Long idChambre) {
-        chambreRepository.deleteById(idChambre);
-    }
-
-    @Override
-    public Chambre getChambreById(Long idChambre) {
-        return chambreRepository.findById(idChambre).get();
-    }
-
-    @Override
-    public List<Chambre> getAllChambres() {
+    public List<Chambre> retrieveAllChambres() {
         return chambreRepository.findAll();
+    }
+
+    @Override
+    public Chambre retrieveChambre(Long chambreId) {
+        return chambreRepository.findById(chambreId).get();
+    }
+
+    @Override
+    public Chambre addChambre(Chambre c) {
+        return chambreRepository.save(c);
+    }
+
+    @Override
+    public void removeChambre(Long chambreId) {
+        chambreRepository.deleteById(chambreId);
+    }
+
+    @Override
+    public Chambre modifyChambre(Chambre chambre) {
+        return chambreRepository.save(chambre);
     }
 
     @Override

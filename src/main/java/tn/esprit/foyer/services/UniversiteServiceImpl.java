@@ -1,38 +1,42 @@
 package tn.esprit.foyer.services;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import tn.esprit.foyer.entities.Universite;
 import tn.esprit.foyer.repositories.UniversiteRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+
 @Service
+@AllArgsConstructor
+public class UniversiteServiceImpl implements IUniversiteService {
 
-public class UniversiteServiceImpl implements UniversiteService{
+    @Autowired
+    UniversiteRepository universiteRepository;
 
-    private final UniversiteRepository universiteRepository;
-
-    public UniversiteServiceImpl(UniversiteRepository universiteRepository) {
-        this.universiteRepository = universiteRepository;
+    @Override
+    public List<Universite> retrieveAllUniversites() {
+        return universiteRepository.findAll();
     }
 
     @Override
-    public Universite saveUniversite(Universite universite) {
-        return null;
+    public Universite retrieveUniversite(Long universiteId) {
+        return universiteRepository.findById(universiteId).get();
     }
 
     @Override
-    public void deleteUniversite(Long idUniversite) {
-
+    public Universite addUniversite(Universite u) {
+        return universiteRepository.save(u);
     }
 
     @Override
-    public Universite getUniversiteById(Long idUniversity) {
-        return null;
+    public void removeUniversite(Long universiteId) {
+        universiteRepository.deleteById(universiteId);
     }
 
     @Override
-    public List<Universite> getAllUniversite() {
-        return List.of();
+    public Universite modifyUniversite(Universite universite) {
+        return universiteRepository.save(universite);
     }
 }

@@ -6,11 +6,12 @@ import tn.esprit.foyer.entities.TypeChambre;
 import java.util.List;
 import java.util.Map;
 
-public interface ChambreService {
-    Chambre saveChambre(Chambre chambre);
-    void deleteChambre(Long idChambre);
-    Chambre getChambreById(Long idChambre);
-    List<Chambre> getAllChambres();
+public interface IChambreService {
+    List<Chambre> retrieveAllChambres();
+    Chambre retrieveChambre(Long chambreId);
+    Chambre addChambre(Chambre c);
+    void removeChambre(Long chambreId);
+    Chambre modifyChambre(Chambre chambre);
     List<Chambre> getChambresByType(TypeChambre typeC);
     List<Chambre> getChambresByBloc(Long idBloc);
     List<Chambre> getChambresByEtudiant(Long idEtudiant);

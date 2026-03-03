@@ -1,23 +1,43 @@
 package tn.esprit.foyer.services;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import tn.esprit.foyer.entities.Bloc;
 import tn.esprit.foyer.repositories.BlocRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class BlocServiceImpl implements BlocService {
+@AllArgsConstructor
+public class BlocServiceImpl implements IBlocService {
 
-    private final BlocRepository blocRepository;
+    @Autowired
+    BlocRepository blocRepository;
 
-    public BlocServiceImpl(BlocRepository blocRepository) {
-        this.blocRepository = blocRepository;
+    @Override
+    public List<Bloc> retrieveAllBlocs() {
+        return blocRepository.findAll();
     }
 
     @Override
-    public List<Bloc> getAllBlocs() {
-        return blocRepository.findAll();
+    public Bloc retrieveBloc(Long blocId) {
+        return blocRepository.findById(blocId).get();
+    }
+
+    @Override
+    public Bloc addBloc(Bloc b) {
+        return blocRepository.save(b);
+    }
+
+    @Override
+    public void removeBloc(Long blocId) {
+        blocRepository.deleteById(blocId);
+    }
+
+    @Override
+    public Bloc modifyBloc(Bloc bloc) {
+        return blocRepository.save(bloc);
     }
 
     @Override
